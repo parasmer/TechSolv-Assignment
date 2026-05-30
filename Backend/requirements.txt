@@ -1,0 +1,8 @@
+fastapi
+uvicorn
+pydantic
+chromadb
+sentence-transformers
+youtube-transcript-api
+langchain-core
+langgraph

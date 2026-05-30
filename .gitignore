@@ -1,0 +1,7 @@
+echo "__pycache__/
+.env
+backend/venv/
+backend/.venv
+backend/chroma_db/
+Frontend/node_modules/
+Frontend/.next/
