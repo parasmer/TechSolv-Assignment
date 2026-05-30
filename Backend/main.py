@@ -1,3 +1,13 @@
+# --- RENDER SQLITE3 PATCH FOR CHROMADB ---
+try:
+    __import__('pysqlite3')
+    import sys
+    sys.modules['sqlite3'] = sys.modules.pop('pysqlite3')
+except ImportError:
+    pass
+# -----------------------------------------
+
+
 import os
 import asyncio
 from fastapi import FastAPI, HTTPException
@@ -161,7 +171,7 @@ def process_and_index_videos(yt_url: str, ig_url: str):
 # --- STEP 4: LANGGRAPH NODE LOGIC ---
 def retrieve_context_node(state: AgentState) -> Dict[str, Any]:
     query_vector = embedding_model.encode([state["query"]]).tolist()
-    results = collection.query(query_embeddings=query_vector, n_results=2)
+    results = collection.query(query_embeddings=query_vector, n_results=5)
     
     # --- HARDENED FAIL-SAFE: Ensure metadata is NEVER empty ---
     if not video_metadata_db or "A" not in video_metadata_db:

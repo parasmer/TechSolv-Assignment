@@ -1,8 +1,9 @@
 fastapi
 uvicorn
-pydantic
-chromadb
-sentence-transformers
-youtube-transcript-api
-langchain-core
+langchain-groq
 langgraph
+sentence-transformers
+chromadb
+youtube-transcript-api
+python-dotenv
+pysqlite3-binary
